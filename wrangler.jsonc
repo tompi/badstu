@@ -1,0 +1,9 @@
+{
+  "name": "badstu",
+  "account_id": "498d190f19cb125c0d57f7efdc9d3b91",
+  "compatibility_date": "2025-09-01",
+  "assets": { "directory": "./public" },
+  "routes": [{ "pattern": "badstu.haukland.online", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false
+}

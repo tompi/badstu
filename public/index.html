@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ledig badstue i Oslo</title>
+<meta name="theme-color" content="#e9efee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1c20" media="(prefers-color-scheme: dark)">
+<meta name="darkreader-lock">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 22 16 6l12 16z' fill='%23c8441b'/><path d='M3 26q4-3 8 0t8 0 10 0' fill='none' stroke='%2317606b' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>Ledig badstue</h1>
+  <button id="refresh" class="quiet" type="button">Oppdater</button>
+</header>
+
+<section class="filters" aria-label="Filtre">
+  <div class="row">
+    <div class="stepper" role="group" aria-label="Antall plasser">
+      <button id="fewer" type="button" aria-label="Færre plasser">−</button>
+      <output id="people" aria-live="polite"></output>
+      <button id="more" type="button" aria-label="Flere plasser">+</button>
+    </div>
+    <div id="when" class="segments" role="group" aria-label="Tid på dagen"></div>
+  </div>
+  <div class="row ticket">
+    <span id="ticket-label">Min billett</span>
+    <div id="ticket" class="segments" role="group" aria-labelledby="ticket-label"></div>
+  </div>
+  <div id="places" class="chips" role="group" aria-label="Sted"></div>
+  <div class="row">
+    <div id="kinds" class="chips" role="group" aria-label="Type"></div>
+    <label class="check"><input id="full" type="checkbox"> Vis fulle</label>
+  </div>
+</section>
+
+<nav id="days" class="days" aria-label="Velg dag"></nav>
+
+<main>
+  <div class="dayhead"><h2 id="title"></h2><p id="summary" role="status"></p></div>
+  <p id="error" class="error" role="alert" hidden></p>
+  <div id="list"></div>
+</main>
+
+<footer>
+  Uoffisiell oversikt. Bestilling skjer hos
+  <a href="https://oslobadstuforening.no/fellesbadstue/" target="_blank" rel="noopener">Oslo Badstuforening</a>,
+  som ofte slipper flere billetter dagen før.
+</footer>
+<script src="availability.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
