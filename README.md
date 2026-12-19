@@ -4,7 +4,7 @@ Unofficial overview of free shared-sauna slots at Oslo Badstuforening. Static, n
 
 Run locally: `python3 -m http.server 5173 --bind 127.0.0.1 -d public`
 
-Deploy to https://badstu.haukland.online (Cloudflare Workers static assets): `npx wrangler@4.40.0 deploy`
+Pushing to `main` deploys to https://badstu.haukland.online (Cloudflare Workers static assets) through GitHub Actions. It needs the repository secret `CLOUDFLARE_API_TOKEN`. To deploy by hand: `npx wrangler@4.40.0 deploy`
 
 - `public/availability.js` reads public data from Periode (the booking system) and applies its booking rules
 - `public/app.js` / `public/style.css` are the interface
