@@ -12,10 +12,12 @@
 html { background: var(--bg); }
 body {
   margin: 0 auto; max-width: 960px; background: var(--bg); color: var(--ink);
-  padding: 0 max(16px, env(safe-area-inset-right)) 32px max(16px, env(safe-area-inset-left));
+  padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) calc(32px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   font: 16px/1.45 ui-rounded, "SF Pro Rounded", "Segoe UI Variable", system-ui, sans-serif;
   font-variant-numeric: tabular-nums; -webkit-tap-highlight-color: transparent;
 }
+/* Keeps scrolled content from showing behind the phone's status bar. */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top); background: var(--bg); z-index: 3; }
 button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; touch-action: manipulation; }
 :focus-visible { outline: 3px solid var(--fjord); outline-offset: 2px; }
 
@@ -39,7 +41,7 @@ h1 { margin: 0; font-size: 30px; line-height: 1.1; letter-spacing: -.02em; }
 .check input { width: 18px; height: 18px; accent-color: var(--fjord); }
 
 .days {
-  position: sticky; top: 0; z-index: 2; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  position: sticky; top: env(safe-area-inset-top); z-index: 2; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
   background: var(--bg); margin: 14px -16px 0; padding: 10px 16px; border-bottom: 1px solid var(--line);
 }
 .days::-webkit-scrollbar { display: none; }
